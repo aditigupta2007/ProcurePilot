@@ -2,6 +2,6 @@ fastapi
 uvicorn
 python-multipart
 python-dotenv
-google-genai
+google-genai==3.7.0
 pymupdf
-pydantic
+pydantic==2.13.4
