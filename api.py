@@ -929,6 +929,7 @@ def extract_pairs(raws):
             except Exception as error:
 
                 code = provider_code(error)
+                print("GEMINI_DETAIL:", str(getattr(error, "message", "")).replace(os.getenv("GEMINI_API_KEY") or "__NONE__", "[REDACTED]")[:600], flush=True)
 
                 print(
                     f"FAILED: {name} | "
