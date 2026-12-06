@@ -1,0 +1,667 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProcurePilot — AI Construction Procurement Intelligence</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sidebar': '#0F172A',
+        'on-sidebar': '#F8FAFC',
+        'sidebar-surface': '#1E293B',
+        'on-sidebar-muted': '#94A3B8',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#C2410C',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#9A3412',
+        'light-primary': '#1D4ED8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DBEAFE',
+        'light-on-primary-container': '#1E40AF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E2E8F0',
+        'light-on-secondary-container': '#1E293B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#F1F5F9',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'dark-primary': '#93C5FD',
+        'dark-on-primary': '#0F172A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#DBEAFE',
+        'dark-secondary': '#9AA8E7',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0F172A',
+        'dark-surface-dim': '#0F172A',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#020617',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#334155',
+        'dark-surface-container-high': '#475569',
+        'dark-surface-container-highest': '#64748B',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Schibsted+Grotesk:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+<style>
+/* Locally available styles for result panels, matching the existing navy dashboard. */
+.hidden { display: none !important; }
+.pp-stack { display:grid; gap:20px; }
+.pp-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; }
+.pp-card { background:#fff; border:1px solid #dbe2ea; border-radius:8px; padding:20px; min-width:0; }
+.pp-card h2 { font-size:18px;font-weight:650;margin:0 0 8px;color:#0f172a; }
+.pp-card h3 { font-size:15px;font-weight:650;margin:0 0 6px; }
+.pp-muted {color:#64748b;font-size:13px;line-height:1.5}
+.pp-value {font-size:24px;font-weight:700;color:#0f172a;overflow-wrap:anywhere}
+.pp-table-wrap {overflow-x:auto;margin-top:12px;}
+.pp-table {border-collapse:collapse;width:100%;font-size:13px;text-align:left;}
+.pp-table th,.pp-table td {padding:12px;border-bottom:1px solid #e2e8f0;vertical-align:top;min-width:95px;overflow-wrap:anywhere;}
+.pp-table th {background:#f1f5f9;font-weight:650;color:#475569}
+.pp-table tbody tr:hover {background:#f8fafc;}
+.pp-pill {display:inline-block;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:600;background:#f1f5f9;color:#334155}
+.pp-ok {background:#dcfce7;color:#166534}.pp-warn {background:#fef3c7;color:#92400e}.pp-bad {background:#fee2e2;color:#991b1b}
+.pp-note {background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:12px;color:#78350f;font-size:14px}
+.pp-tools {display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px;}
+.pp-tools input,.pp-tools select {border:1px solid #cbd5e1;border-radius:5px;padding:8px;max-width:100%;background:white;color:#1e293b;}
+.pp-btn {border:1px solid #cbd5e1;border-radius:5px;padding:8px 14px;background:white;color:#1e293b;font-weight:600;cursor:pointer}
+.pp-btn:hover {background:#eff6ff}.pp-btn-primary {background:#1d4ed8;color:white;border-color:#1d4ed8}.pp-btn-primary:hover {background:#1e40af}
+.pp-evidence summary {cursor:pointer;color:#1d4ed8;font-size:12px;font-weight:600}
+.pp-evidence p {margin:6px 0;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:480px}
+.pp-evidence blockquote {padding-left:8px;border-left:2px solid #cbd5e1;color:#475569;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:480px;margin:4px 0 8px;}
+.pp-list {padding-left:20px;list-style:disc;margin:8px 0;font-size:13px}
+.pp-error {color:#b91c1c !important;font-weight:600;}
+.pp-working {animation:pp-pulse 1.4s ease-in-out infinite;}
+@keyframes pp-pulse {50%{opacity:.4}}
+@media(prefers-reduced-motion:reduce){.pp-working{animation:none}}
+@media print {#app-sidebar,header,#sidebar-backdrop,.pp-tools,.no-print {display:none!important} main {padding:0!important} .pp-card {break-inside:avoid} .pp-table-wrap{overflow:visible}}
+
+</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-sidebar/60 z-30 hidden lg:hidden"></div>
+
+    <!-- Dark Navy Blue Sidebar -->
+    <aside id="app-sidebar" aria-label="Primary Navigation" class="fixed lg:sticky top-0 left-0 z-40 w-60 min-h-[1024px] bg-sidebar text-on-sidebar flex flex-col justify-between shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="px-5 py-5 border-b border-sidebar-surface flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded bg-light-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px] text-light-on-primary" aria-hidden="true">architecture</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-on-sidebar tracking-tight" data-design-text-token="title-md">ProcurePilot</span>
+              <span class="font-body text-label-sm text-on-sidebar-muted" data-design-text-token="label-sm">Procurement AI</span>
+            </div>
+          </div>
+          <button type="button" onclick="toggleMobileSidebar(false)" aria-label="Close navigation" class="lg:hidden text-on-sidebar-muted hover:text-on-sidebar p-1 rounded">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Active Tender Context -->
+        <div class="px-4 py-3.5 border-b border-sidebar-surface">
+          <p class="font-label text-label-sm text-on-sidebar-muted uppercase mb-1" data-design-text-token="label-sm">Active Tender</p>
+          <p class="font-body text-body-sm text-on-sidebar font-medium" data-design-text-token="body-sm" id="active-project">No project analyzed</p>
+          <p class="font-mono text-mono-sm text-on-sidebar-muted mt-0.5" data-design-text-token="mono-sm" id="active-tender">No documents analyzed</p>
+        </div>
+
+        <!-- Sidebar Navigation -->
+        <nav class="p-3 flex flex-col gap-1" aria-label="Sections">
+          <button type="button" data-nav="overview" onclick="switchView(&#39;overview&#39;)" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded text-left bg-sidebar-surface text-on-sidebar transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Overview</span>
+          </button>
+          <button type="button" data-nav="upload" onclick="switchView(&#39;upload&#39;)" class="nav-item w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded text-left text-on-sidebar-muted hover:bg-sidebar-surface hover:text-on-sidebar transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">upload_file</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Document Upload</span>
+            </span>
+            <span id="nav-upload-count" class="font-mono text-mono-sm px-1.5 py-0.5 rounded bg-sidebar-surface text-on-sidebar" data-design-text-token="mono-sm">0</span>
+          </button>
+          <button type="button" data-nav="suppliers" onclick="switchView(&#39;suppliers&#39;)" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded text-left text-on-sidebar-muted hover:bg-sidebar-surface hover:text-on-sidebar transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">compare_arrows</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Supplier Comparison</span>
+          </button>
+          <button type="button" data-nav="materials" onclick="switchView(&#39;materials&#39;)" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded text-left text-on-sidebar-muted hover:bg-sidebar-surface hover:text-on-sidebar transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">inventory_2</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Material Analysis</span>
+          </button>
+          <button type="button" data-nav="technical" onclick="switchView(&#39;technical&#39;)" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded text-left text-on-sidebar-muted hover:bg-sidebar-surface hover:text-on-sidebar transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">fact_check</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Technical Compliance</span>
+          </button>
+          <button type="button" data-nav="commercial" onclick="switchView(&#39;commercial&#39;)" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded text-left text-on-sidebar-muted hover:bg-sidebar-surface hover:text-on-sidebar transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">request_quote</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Commercial Evaluation</span>
+          </button>
+          <button type="button" data-nav="risks" onclick="switchView(&#39;risks&#39;)" class="nav-item w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded text-left text-on-sidebar-muted hover:bg-sidebar-surface hover:text-on-sidebar transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">warning</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Risk &amp; Evidence</span>
+            </span>
+            <span id="nav-risk-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">0</span>
+          </button>
+          <button type="button" data-nav="reports" onclick="switchView(&#39;reports&#39;)" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded text-left text-on-sidebar-muted hover:bg-sidebar-surface hover:text-on-sidebar transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">summarize</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Reports</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-4 border-t border-sidebar-surface flex flex-col gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-sidebar-surface flex items-center justify-center text-on-sidebar font-label text-label-md shrink-0">
+            <span data-design-text-token="label-md">PP</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-md text-on-sidebar" data-design-text-token="label-md">ProcurePilot Workspace</span>
+            <span class="font-body text-label-sm text-on-sidebar-muted" data-design-text-token="label-sm">Electrical Procurement</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleMobileSidebar(true)" aria-label="Open navigation" class="lg:hidden p-1.5 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col">
+            <h1 id="page-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Procurement Overview</h1>
+            <p id="page-subtitle" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Electrical bid leveling · upload documents to begin</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button type="button" id="state-toggle-btn" onclick="toggleEmptyState()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">restart_alt</span>
+            <span id="state-toggle-label" class="font-label text-label-md" data-design-text-token="label-md">Start New Analysis</span>
+          </button>
+          <button type="button" onclick="switchView(&#39;upload&#39;)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Upload Tender PDFs</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content Area -->
+      <main class="flex-1 p-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+        <!-- Empty State Banner (shown when documents are cleared) -->
+        <section id="global-empty-state" class="hidden bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-10 flex flex-col items-center text-center gap-4">
+          <div class="w-12 h-12 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">folder_open</span>
+          </div>
+          <div class="max-w-md flex flex-col gap-1.5">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">No procurement documents analyzed yet</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Upload a Bill of Quantities (BOQ) PDF and at least one supplier quotation PDF to run AI price comparison, technical compliance checks, and risk detection.</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-3 mt-1">
+            <button type="button" onclick="switchView(&#39;upload&#39;)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-on-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Go to Document Upload</span>
+            </button>
+            
+          </div>
+        </section>
+
+        <!-- VIEW 1: OVERVIEW -->
+        <section id="view-overview" class="view-panel flex flex-col gap-6">
+          <div id="results-overview"></div>
+        </section>
+
+        <!-- VIEW 2: DOCUMENT UPLOAD -->
+        <section id="view-upload" class="view-panel hidden flex flex-col gap-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+            <!-- Upload BOQ PDF (Single File) -->
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">1. Upload BOQ PDF</h2>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Single Bill of Quantities master file (PDF)</p>
+                  </div>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Single File</span>
+                </div>
+
+                <label class="border-2 border-dashed border-light-outline-variant rounded-md p-6 flex flex-col items-center justify-center text-center gap-2 bg-light-surface hover:border-light-primary cursor-pointer transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[28px] text-light-primary" aria-hidden="true">description</span>
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Select BOQ PDF file</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Extracts material line items, quantities, and baseline specifications</span>
+                  <input type="file" accept=".pdf" class="sr-only" onchange="handleBoqFileSelect(event)">
+                </label>
+
+                <div id="boq-file-list" class="flex flex-col gap-2"></div>
+              </div>
+            </div>
+
+            <!-- Upload Supplier Quotations (Multiple PDFs) -->
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">2. Upload Supplier Quotations</h2>
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">1–10 supplier quotation PDFs (one per supplier)</p>
+                  </div>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Multiple PDFs</span>
+                </div>
+
+                <label class="border-2 border-dashed border-light-outline-variant rounded-md p-6 flex flex-col items-center justify-center text-center gap-2 bg-light-surface hover:border-light-primary cursor-pointer transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[28px] text-light-primary" aria-hidden="true">cloud_upload</span>
+                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Add supplier quotation PDFs</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Supports multi-page commercial proposals, spec sheets, and BOQ schedules</span>
+                  <input type="file" accept=".pdf" multiple class="sr-only" onchange="handleSupplierFilesSelect(event)">
+                </label>
+
+                <div id="supplier-file-list" class="flex flex-col gap-2"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Analyze Procurement Action Bar -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">AI Procurement Evaluation Engine</h3>
+                <p id="analysis-status-text" role="status" aria-live="polite" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Select a BOQ and at least one quotation PDF.</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" onclick="restoreSampleFiles()" class="px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Clear Selected Files</span>
+                </button>
+                <button type="button" id="analyze-btn" onclick="runProcurementAnalysis()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-on-primary-container disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-state-change">
+                  <span id="analyze-btn-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+                  <span id="analyze-btn-label" class="font-label text-label-lg" data-design-text-token="label-lg">Analyze Procurement</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Processing Progress Indicator -->
+            <div id="analysis-progress-box" class="hidden pt-3 border-t border-light-outline-variant flex flex-col gap-2.5">
+              <div class="flex items-center justify-between">
+                <span id="analysis-step-label" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Waiting for backend...</span>
+                <span id="analysis-pct-label" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">Waiting</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+                <div id="analysis-progress-bar" class="h-full bg-light-primary rounded-full" style="width: 100%"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: SUPPLIER COMPARISON & RECOMMENDATION -->
+        <section id="view-suppliers" class="view-panel hidden flex flex-col gap-6">
+          <div id="results-suppliers"></div>
+        </section>
+
+        <!-- VIEW 4: MATERIAL ANALYSIS -->
+        <section id="view-materials" class="view-panel hidden flex flex-col gap-6">
+          <div id="results-materials"></div>
+        </section>
+
+        <!-- VIEW 5: TECHNICAL COMPLIANCE -->
+        <section id="view-technical" class="view-panel hidden flex flex-col gap-6">
+          <div id="results-technical"></div>
+        </section>
+
+        <!-- VIEW 6: COMMERCIAL EVALUATION -->
+        <section id="view-commercial" class="view-panel hidden flex flex-col gap-6">
+          <div id="results-commercial"></div>
+        </section>
+
+        <!-- VIEW 7: RISK & EVIDENCE -->
+        <section id="view-risks" class="view-panel hidden flex flex-col gap-6">
+          <div id="results-risks"></div>
+        </section>
+
+        <!-- VIEW 8: REPORTS -->
+        <section id="view-reports" class="view-panel hidden flex flex-col gap-6">
+          <div id="results-reports"></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+'use strict';
+const API_BASE = 'http://127.0.0.1:8001';
+const $ = id => document.getElementById(id);
+const arr = value => Array.isArray(value) ? value : [];
+const esc = value => String(value ?? 'Unknown').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const readable = value => String(value ?? 'unknown').replace(/_/g,' ');
+const labels = {meets:'Meets requirement',deviates:'Deviation',missing_or_unmatched:'Missing / unmatched',review:'Needs review',not_applicable:'Not applicable',conditional_review:'Conditional review',blocked:'Blocked',conditional_shortlist:'Conditional shortlist',no_recommendation:'No recommendation',reference_found_verify_document:'Reference found — verify document',missing_or_unverified:'Missing / unverified'};
+const label = value => labels[value] || readable(value);
+const pct = v => typeof v === 'number' && Number.isFinite(v) && v>=0 && v<=1 ? (v*100).toFixed(0)+'%' : 'Unknown';
+const money = (v,currency) => {
+  if(typeof v !== 'number' || !Number.isFinite(v)) return 'Unknown';
+  if(!currency) return new Intl.NumberFormat('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}).format(v)+' (currency unknown)';
+  try {return new Intl.NumberFormat('en-IN',{style:'currency',currency,minimumFractionDigits:2,maximumFractionDigits:2}).format(v);}
+  catch {return currency+' '+v.toFixed(2);}
+};
+const rate = (v,c) => typeof v==='number' && Number.isFinite(v) ? (c||'Currency unknown')+' '+new Intl.NumberFormat('en-IN',{minimumFractionDigits:2,maximumFractionDigits:8}).format(v) : 'Unknown';
+const status = v => '<span class="pp-pill '+(['meets'].includes(v)?'pp-ok':['blocked','deviates','missing_or_unmatched','missing_or_unverified','no_recommendation'].includes(v)?'pp-bad':['review','conditional_review','conditional_shortlist','reference_found_verify_document'].includes(v)?'pp-warn':'')+'">'+esc(label(v))+'</span>';
+function evidence(src) {
+  const sources=arr(src);
+  if(!sources.length) return '<span class="pp-muted">No source supplied — review</span>';
+  return '<details class="pp-evidence"><summary>'+sources.length+' source reference(s)</summary>'+sources.map(s=>'<p><strong>'+esc(s.document)+' · p. '+esc(s.page)+(s.row!=null?' · row '+esc(s.row):'')+'</strong></p><blockquote>'+esc(s.source_text)+'</blockquote>').join('')+'</details>';
+}
+const table = (headers, rows, id='') => '<div class="pp-table-wrap"><table class="pp-table"><thead><tr>'+headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody'+(id?' id="'+id+'"':'')+'>'+ (rows.length?rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="'+headers.length+'">No matching records.</td></tr>')+'</tbody></table></div>';
+const card = (title,desc,body) => '<article class="pp-card"><h2>'+esc(title)+'</h2>'+(desc?'<p class="pp-muted">'+esc(desc)+'</p>':'')+body+'</article>';
+const stat = (title,value,caption='') => '<article class="pp-card"><p class="pp-muted">'+esc(title)+'</p><p class="pp-value">'+esc(value)+'</p><p class="pp-muted">'+esc(caption)+'</p></article>';
+let boqFile=null, supplierFiles=[], result=null, busy=false, currentView='upload', riskRows=[], reportType='executive';
+let supplierById=new Map();
+const viewMeta={overview:['Procurement Overview','Evidence-backed electrical procurement'],upload:['Document Upload','Upload the master BOQ and supplier quotation PDFs'],suppliers:['Supplier Comparison & Recommendation','Actual bid leveling and eligibility'],materials:['Material Analysis','BOQ scope, quantities and normalized price comparison'],technical:['Technical Compliance','Specification checks and source evidence'],commercial:['Commercial Evaluation','Commercial terms and delivery conditions'],risks:['Risk & Evidence','Deviations, missing scope and verification tasks'],reports:['Procurement Reports','Export or print the actual analysis']};
+function toggleMobileSidebar(open) {
+  $('app-sidebar').classList.toggle('-translate-x-full',!open);
+  $('sidebar-backdrop').classList.toggle('hidden',!open);
+}
+function switchView(id) {
+  if(!viewMeta[id]) return;
+  currentView=id;
+  document.querySelectorAll('.view-panel').forEach(el=>el.classList.add('hidden'));
+  document.querySelectorAll('.nav-item').forEach(btn=>{
+    const active=btn.dataset.nav===id;
+    btn.classList.toggle('bg-sidebar-surface',active);btn.classList.toggle('text-on-sidebar',active);btn.classList.toggle('text-on-sidebar-muted',!active);
+    if(active) btn.setAttribute('aria-current','page'); else btn.removeAttribute('aria-current');
+  });
+  $('page-title').textContent=viewMeta[id][0];
+  $('page-subtitle').textContent=id!=='upload'&&result ? (result.project_name||'Unnamed project')+' · '+arr(result.suppliers).length+' quotation(s)' : viewMeta[id][1];
+  const empty=!result&&id!=='upload';
+  $('global-empty-state').classList.toggle('hidden',!empty);
+  if(!empty) $('view-'+id).classList.remove('hidden');
+  toggleMobileSidebar(false);
+}
+function setMessage(message,error=false) {
+  $('analysis-status-text').textContent=message;
+  $('analysis-status-text').classList.toggle('pp-error',error);
+}
+function clearResults() {
+  result=null; supplierById=new Map();riskRows=[];
+  ['overview','suppliers','materials','technical','commercial','risks','reports'].forEach(k=>{$('results-'+k).innerHTML='';});
+  $('nav-risk-badge').textContent='0'; $('active-project').textContent='No project analyzed'; $('active-tender').textContent='No documents analyzed';
+}
+function restoreSampleFiles() {if(busy)return;boqFile=null;supplierFiles=[];clearResults();renderUploadLists();}
+function toggleEmptyState() {if(busy)return;restoreSampleFiles();switchView('upload');}
+function validateFile(file) {
+  if(!file || !/\.pdf$/i.test(file.name)) return 'Choose PDF files only.';
+  if(file.size===0 || file.size>10*1024*1024) return 'Each PDF must be non-empty and at most 10 MB.';
+  return '';
+}
+function handleBoqFileSelect(e) {
+  const file=e.target.files[0];e.target.value='';if(!file||busy)return;
+  const err=validateFile(file);
+  if(err){setMessage(err,true);return;}
+  if(supplierFiles.some(f=>f.name.toLowerCase()===file.name.toLowerCase())){setMessage('Use a different filename for every PDF.',true);return;}
+  boqFile=file;clearResults();renderUploadLists();
+}
+function handleSupplierFilesSelect(e) {
+  const files=Array.from(e.target.files);e.target.value='';if(!files.length||busy)return;
+  const combined=[...supplierFiles,...files], names=[...(boqFile?[boqFile.name]:[]),...combined.map(f=>f.name)].map(n=>n.toLowerCase());
+  const err=files.map(validateFile).find(Boolean);
+  if(err){setMessage(err,true);return;}
+  if(combined.length>10){setMessage('Upload at most 10 quotations.',true);return;}
+  if(new Set(names).size!==names.length){setMessage('Duplicate filename. Remove the existing file before adding it again.',true);return;}
+  supplierFiles=combined;clearResults();renderUploadLists();
+}
+function removeBoqFile(){if(busy)return;boqFile=null;clearResults();renderUploadLists();}
+function removeSupplierFile(index){if(busy)return;supplierFiles.splice(index,1);clearResults();renderUploadLists();}
+function fileRow(file,removeCall) {
+  return '<div class="p-3 rounded border border-light-outline-variant bg-light-surface flex items-center justify-between gap-3"><div class="min-w-0"><p class="font-medium break-words">'+esc(file.name)+'</p><span class="pp-muted">'+(file.size/1024).toFixed(1)+' KB · Selected</span></div><button type="button" class="pp-btn" onclick="'+removeCall+'" '+(busy?'disabled':'')+'>Remove</button></div>';
+}
+function renderUploadLists() {
+  $('boq-file-list').innerHTML=boqFile?fileRow(boqFile,'removeBoqFile()'):'<p class="pp-muted">No BOQ selected.</p>';
+  $('supplier-file-list').innerHTML=supplierFiles.length?supplierFiles.map((f,i)=>fileRow(f,'removeSupplierFile('+i+')')).join(''):'<p class="pp-muted">No supplier quotations selected.</p>';
+  $('nav-upload-count').textContent=String((boqFile?1:0)+supplierFiles.length);
+  $('analyze-btn').disabled=busy||!boqFile||!supplierFiles.length;
+  $('state-toggle-btn').disabled=busy;
+  document.querySelectorAll('input[type=file]').forEach(input=>input.disabled=busy);
+  if(!busy) setMessage(boqFile&&supplierFiles.length?'Ready to analyze 1 BOQ and '+supplierFiles.length+' quotation(s).':'Select one BOQ and at least one quotation PDF.');
+}
+function validResult(data) {
+  return data && data.status==='completed' && Array.isArray(data.suppliers) && data.suppliers.length>0 && ['material_comparison','technical_comparison','commercial_comparison'].every(k=>Array.isArray(data[k])) && data.recommendation && typeof data.recommendation==='object';
+}
+function errorDetail(detail) {
+  if(Array.isArray(detail))return detail.map(e=>[arr(e.loc).join('.'),e.msg].filter(Boolean).join(': ')).join('; ');
+  return typeof detail==='string'?detail:'Unexpected server response.';
+}
+async function runProcurementAnalysis() {
+  if(busy||!boqFile||!supplierFiles.length)return;
+  clearResults();busy=true;renderUploadLists();
+  $('analyze-btn-label').textContent='Analyzing…';
+  $('analysis-progress-box').classList.remove('hidden');
+  $('analysis-progress-bar').classList.add('pp-working');
+  $('analysis-step-label').textContent='Waiting for backend extraction, validation and comparison…';
+  $('analysis-pct-label').textContent='0s elapsed';
+  setMessage('Analysis in progress. New PDFs may take several minutes.');
+  const started=Date.now();
+  const ticker=setInterval(()=>{$('analysis-pct-label').textContent=Math.floor((Date.now()-started)/1000)+'s elapsed';},1000);
+  const form=new FormData();form.append('boq',boqFile);
+  supplierFiles.forEach(file=>form.append('quotations',file));
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),600000);
+  let failure='';
+  try {
+    const response=await fetch(API_BASE+'/analyze',{method:'POST',body:form,signal:controller.signal});
+    let data;
+    try {data=await response.json();} catch {throw new Error('Backend returned a non-JSON response (HTTP '+response.status+').');}
+    if(!response.ok)throw new Error('HTTP '+response.status+': '+errorDetail(data.detail));
+    if(!validResult(data))throw new Error('Unexpected analysis response. Check the backend version and response schema.');
+    result=data;renderAll();switchView('overview');
+  } catch(e) {
+    clearResults();switchView('upload');
+    failure=e.name==='AbortError'?'Request timed out after 10 minutes. Check the backend terminal before retrying.':e instanceof TypeError?'Cannot reach backend. Open http://127.0.0.1:8001/health and ensure this page is served on port 5500.':e.message;
+  } finally {
+    clearInterval(ticker);clearTimeout(timeout);busy=false;
+    $('analysis-progress-box').classList.add('hidden');$('analysis-progress-bar').classList.remove('pp-working');
+    $('analyze-btn-label').textContent='Analyze Procurement';renderUploadLists();
+    setMessage(failure||'Analysis complete. View the results in Overview.',!!failure);
+  }
+}
+function supplierName(id){return supplierById.get(id)?.name||id||'Unknown supplier';}
+function currencyFor(id){return supplierById.get(id)?.pricing?.currency;}
+function supplierOptions(){return '<option value="">All suppliers</option>'+arr(result.suppliers).map(s=>'<option value="'+esc(s.supplier_id)+'">'+esc(s.name)+'</option>').join('');}
+function makeRiskRows(){
+  let out=[];
+  for(const [category,rows] of [['Material scope',result.material_comparison],['Technical',result.technical_comparison],['Commercial',result.commercial_comparison]]){
+    arr(rows).filter(r=>!['meets','not_applicable'].includes(r.status)).forEach(r=>out.push({supplier_id:r.supplier_id,category,detail:[r.boq_reference,r.material||r.requirement||r.term,r.required!=null?'Required: '+r.required:r.required_quantity!=null?'Required: '+r.required_quantity+' '+(r.required_unit||''):'',r.offered!=null?'Offered: '+r.offered:r.offered_quantity!=null?'Offered: '+r.offered_quantity+' '+(r.offered_unit||''):''].filter(Boolean).join(' · '),status:r.status,sources:r.sources}));
+  }
+  arr(result.suppliers).forEach(s=>{
+    arr(s.evidence_findings).forEach(e=>out.push({supplier_id:s.supplier_id,category:'Mandatory evidence',detail:e.requirement,status:e.status,sources:e.sources}));
+    arr(s.pricing?.issues).forEach(i=>out.push({supplier_id:s.supplier_id,category:'Pricing issue',detail:typeof i==='string'?i:JSON.stringify(i),status:'review',sources:s.pricing?.sources}));
+  });
+  return out;
+}
+function reviewNotice(r){return r.human_review_required?'<p class="pp-note">Human review required. This is not a final award or certificate approval.</p>':'';}
+function recommendationCard(){
+  const r=result.recommendation, winner=supplierById.get(r.supplier_id), c=winner?.pricing?.currency;
+  let body='<div class="pp-stack">'+status(r.status)+'<div class="pp-grid">'+stat('Recommended supplier',r.recommended_supplier||'No recommendation')+stat('Reconciled landed cost',winner?money(winner.pricing?.landed_cost,c):'Not available')+stat('Savings vs. next candidate',r.savings_vs_next_candidate==null?'Not available':money(r.savings_vs_next_candidate,c))+stat('Screening confidence',pct(r.confidence_score),'Not a calibrated probability')+'</div><p>'+esc(r.reason)+'</p>'+reviewNotice(r)+evidence(r.sources)+'</div>';
+  return card('Supplier Recommendation','Recommendation returned directly by the specialist backend.',body);
+}
+function supplierTable(){
+  const ranks=arr(result.recommendation.ranked_supplier_ids);
+  const ordered=arr(result.suppliers).slice().sort((a,b)=>(ranks.includes(a.supplier_id)?ranks.indexOf(a.supplier_id):1e6)-(ranks.includes(b.supplier_id)?ranks.indexOf(b.supplier_id):1e6));
+  return table(['Rank','Supplier','Quoted payable','Landed cost','BOQ scope','Eligibility','Confidence','Review / blocking issues','Price evidence'],ordered.map(s=>{
+    const p=s.pricing||{},rank=ranks.indexOf(s.supplier_id);
+    return [rank<0?'—':String(rank+1),'<strong>'+esc(s.name)+'</strong><p class="pp-muted">'+esc(s.supplier_id)+'</p>',esc(money(p.quoted_payable,p.currency)),esc(money(p.landed_cost,p.currency)),esc(s.scope_matches)+' / '+esc(s.required_items),status(s.eligibility),esc(pct(s.confidence_score))+'<details class="pp-evidence"><summary>Basis</summary><p>'+esc(s.confidence_basis)+'</p></details>',(s.human_review_required?'Human review required. ':'')+(arr(s.blocking_issues).length?'<ul class="pp-list">'+s.blocking_issues.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>':'<span class="pp-muted">No blocking issues reported.</span>'),evidence(p.sources)];
+  }));
+}
+function renderOverview(){
+  const d=result, rows=arr(d.material_comparison), technical=arr(d.technical_comparison), count=new Set(rows.map(r=>r.boq_reference)).size;
+  const m=d.processing_metadata||{}, time=typeof m.elapsed_seconds==='number'?m.elapsed_seconds.toFixed(2)+' s':'Unknown';
+  $('results-overview').innerHTML='<div class="pp-stack"><div class="pp-grid">'+stat('Quotations analyzed',d.suppliers.length)+stat('BOQ materials',count)+stat('Technical checks',technical.length)+stat('Risk / review records',riskRows.length)+stat('Backend response time',time)+'</div>'+recommendationCard()+card('Supplier summary','Ranked by the backend; unranked offers are not eligible candidates.',supplierTable())+(arr(d.warnings).length?card('Review warnings','',(d.warnings.map(w=>'<p class="pp-note">'+esc(w)+'</p>').join(''))):'')+card('Analysis metadata','Measured backend metadata; cached extractions are not new model calls.',table(['Document','Model','Extraction source','API attempts','Recorded tokens'],arr(m.extractions).map(e=>[esc(e.document),esc(e.model),esc(readable(e.extraction_source)),esc(e.api_attempts),esc(e.total_tokens)])))+'</div>';
+}
+function renderSuppliers(){
+  $('results-suppliers').innerHTML='<div class="pp-stack">'+recommendationCard()+card('Ranked supplier comparison','Unreconciled landed costs remain unknown. Rank is assigned only by the backend.',supplierTable())+card('Price breakdown','Quoted cost components, including unknown or excluded charges.',table(['Supplier','Materials','Packing','Freight','Unloading','Tax','Quoted total','Landed cost','Evidence'],arr(result.suppliers).map(s=>{const p=s.pricing||{},c=p.currency;return [esc(s.name),...['materials_subtotal','packing','freight','unloading','tax','quoted_payable','landed_cost'].map(k=>esc(money(p[k],c))),evidence(p.sources)];})))+'</div>';
+}
+function filterControls(prefix,placeholder,statusOptions=[]){return '<div class="pp-tools"><input type="search" id="'+prefix+'-search" placeholder="'+esc(placeholder)+'" aria-label="Search" /><select id="'+prefix+'-supplier" aria-label="Filter supplier">'+supplierOptions()+'</select><select id="'+prefix+'-status" aria-label="Filter status"><option value="">All statuses</option>'+statusOptions.map(s=>'<option value="'+esc(s)+'">'+esc(label(s))+'</option>').join('')+'</select></div><div id="'+prefix+'-rows"></div>';}
+function attachFilter(prefix, fn){['search','supplier','status'].forEach(k=>$(prefix+'-'+k).addEventListener(k==='search'?'input':'change',fn));fn();}
+function filtered(rows,prefix,fields){const q=$(prefix+'-search').value.toLowerCase(), sup=$(prefix+'-supplier').value, st=$(prefix+'-status').value;return rows.filter(r=>(!sup||r.supplier_id===sup)&&(!st||r.status===st)&&(!q||fields(r).join(' ').toLowerCase().includes(q)));}
+const uniqueStatuses=rows=>[...new Set(rows.map(r=>r.status).filter(Boolean))];
+function materialMatrix(rows){
+  const items=new Map();
+  for(const r of rows){if(!items.has(r.boq_reference))items.set(r.boq_reference,{row:r,offers:new Map()});items.get(r.boq_reference).offers.set(r.supplier_id,r);}
+  return table(['BOQ ref','Material','Required quantity',...result.suppliers.map(s=>s.name)],Array.from(items.values()).map(({row:r,offers})=>[esc(r.boq_reference),esc(r.material),esc(r.required_quantity)+' '+esc(r.required_unit),...result.suppliers.map(s=>{const q=offers.get(s.supplier_id);return q?'<strong>'+esc(money(q.leveled_amount,s.pricing?.currency))+'</strong><br>'+status(q.status)+evidence(q.sources):'Not supplied';})]));
+}
+function renderMaterials(){
+  const rows=arr(result.material_comparison);
+  $('results-materials').innerHTML='<div class="pp-stack">'+card('Side-by-side bid leveling','Leveled amounts for the required BOQ quantity; compliance and eligibility are checked separately.',materialMatrix(rows))+card('BOQ Material Variance Matrix','One row per supplier and BOQ item; leveled costs compare the required quantity. Missing offers and unknown rates are never treated as zero.',filterControls('material','Search material or BOQ reference',uniqueStatuses(rows)))+'</div>';
+  attachFilter('material',()=>{
+    const data=filtered(rows,'material',r=>[r.material,r.boq_reference,supplierName(r.supplier_id)]);
+    $('material-rows').innerHTML=table(['BOQ ref','Material','Supplier','Required','Offered','Normalized quantities','Quoted line amount','Normalized unit rate','Leveled amount','Status','Evidence'],data.map(r=>[esc(r.boq_reference),esc(r.material),esc(supplierName(r.supplier_id)),esc(r.required_quantity)+' '+esc(r.required_unit),r.offered_quantity==null?'Not supplied':esc(r.offered_quantity)+' '+esc(r.offered_unit),r.normalized_required_quantity==null?'Unknown':esc(r.normalized_required_quantity)+' / '+esc(r.normalized_offered_quantity)+' '+esc(r.normalized_unit),esc(money(r.line_amount,currencyFor(r.supplier_id))),esc(rate(r.normalized_unit_rate,currencyFor(r.supplier_id)))+(r.normalized_unit?' / '+esc(r.normalized_unit):''),esc(money(r.leveled_amount,currencyFor(r.supplier_id))),status(r.status),evidence(r.sources)]));
+  });
+}
+function renderTechnical(){
+  const rows=arr(result.technical_comparison);
+  $('results-technical').innerHTML=card('Specification verification','Meets = stated specification matched; it does not mean certificates are independently verified.',filterControls('tech','Search specification or BOQ reference',uniqueStatuses(rows)));
+  attachFilter('tech',()=>{
+    $('tech-rows').innerHTML=table(['Supplier','BOQ reference','Required specification','Offered specification','Status','Evidence'],filtered(rows,'tech',r=>[r.boq_reference,r.requirement,r.offered,supplierName(r.supplier_id)]).map(r=>[esc(supplierName(r.supplier_id)),esc(r.boq_reference),esc(r.requirement),esc(r.offered),status(r.status),evidence(r.sources)]));
+  });
+}
+function renderCommercial(){
+  const rows=arr(result.commercial_comparison);
+  $('results-commercial').innerHTML=card('Commercial terms','Payment, delivery, tolerance and other terms checked against BOQ requirements.',filterControls('commercial','Search commercial term',uniqueStatuses(rows)));
+  attachFilter('commercial',()=>{
+    $('commercial-rows').innerHTML=table(['Supplier','Term','Required','Offered','Status','Evidence'],filtered(rows,'commercial',r=>[r.term,r.required,r.offered,supplierName(r.supplier_id)]).map(r=>[esc(supplierName(r.supplier_id)),esc(r.term),esc(r.required),esc(r.offered),status(r.status),evidence(r.sources)]));
+  });
+}
+function renderRisks(){
+  $('results-risks').innerHTML=card('Risk & Evidence','Derived from actual backend findings. Review records are not fabricated risk severity estimates.',filterControls('risk','Search risk or supplier',uniqueStatuses(riskRows))+'<div class="pp-stack" id="risk-supplier-details"></div>');
+  attachFilter('risk',()=>{
+    $('risk-rows').innerHTML=table(['Supplier','Category','Finding','Status','Evidence'],filtered(riskRows,'risk',r=>[r.detail,r.category,supplierName(r.supplier_id),...arr(r.sources).map(s=>s.document)]).map(r=>[esc(supplierName(r.supplier_id)),esc(r.category),esc(r.detail),status(r.status),evidence(r.sources)]));
+  });
+  $('risk-supplier-details').innerHTML=arr(result.suppliers).map(s=>card(s.name+' — evidence declarations','Supplier declarations are not independent verification.',table(['Field','Declared value','Evidence'],arr(s.mandatory_evidence).map(e=>[esc(e.field),esc(e.value),evidence(e.sources)])))).join('');
+}
+function downloadJson(){
+  if(!result)return;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');link.href=url;link.download='procurepilot_analysis.json';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function openReportPreview(type){reportType=type;renderReports();}
+function renderReports(){
+  const choices='<div class="pp-tools no-print"><button class="pp-btn" onclick="openReportPreview(\'executive\')">Executive recommendation</button><button class="pp-btn" onclick="openReportPreview(\'material\')">Material matrix</button><button class="pp-btn" onclick="openReportPreview(\'evidence\')">Evidence dossier</button><button class="pp-btn pp-btn-primary" onclick="downloadJson()">Download full JSON</button><button class="pp-btn" onclick="window.print()">Print / Save PDF</button></div>';
+  let report=reportType==='material'?table(['BOQ item','Supplier','Leveled amount','Status','Evidence'],arr(result.material_comparison).map(r=>[esc(r.boq_reference)+' · '+esc(r.material),esc(supplierName(r.supplier_id)),esc(money(r.leveled_amount,currencyFor(r.supplier_id))),status(r.status),evidence(r.sources)])):reportType==='evidence'?table(['Supplier','Category','Finding','Status','Evidence'],riskRows.map(r=>[esc(supplierName(r.supplier_id)),esc(r.category),esc(r.detail),status(r.status),evidence(r.sources)])):recommendationCard()+supplierTable();
+  $('results-reports').innerHTML='<div class="pp-stack">'+card('Procurement Reports','Project: '+(result.project_name||'Unnamed project')+'. Export the original JSON or use the browser print dialog.',choices)+card(reportType==='material'?'BOQ Material Variance Matrix':reportType==='evidence'?'Technical & Risk Evidence Dossier':'Executive Award Recommendation','Generated from current analysis.',report)+'</div>';
+}
+function renderAll(){
+  supplierById=new Map(result.suppliers.map(s=>[s.supplier_id,s]));
+  riskRows=makeRiskRows();reportType='executive';
+  $('active-project').textContent=result.project_name||'Unnamed project';$('active-tender').textContent=result.suppliers.length+' quotation(s) analyzed';$('nav-risk-badge').textContent=String(riskRows.length);
+  renderOverview();renderSuppliers();renderMaterials();renderTechnical();renderCommercial();renderRisks();renderReports();
+}
+renderUploadLists();switchView('upload');
+
+</script>
+</body>
+</html>
