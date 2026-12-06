@@ -436,7 +436,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
 'use strict';
-const API_BASE = 'http://127.0.0.1:8001';
+const API_BASE =  window.location.port === '5500'
+    ? 'http://127.0.0.1:8001'
+    : window.location.origin;
 const $ = id => document.getElementById(id);
 const arr = value => Array.isArray(value) ? value : [];
 const esc = value => String(value ?? 'Unknown').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

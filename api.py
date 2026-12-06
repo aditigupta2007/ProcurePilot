@@ -80,17 +80,11 @@ class StructuredRequest(BaseModel):
     )
 
 
-# ==========================================
-# 2. HEALTH CHECK
-# ==========================================
-
 @app.get("/")
 def root():
-    return {
-        "service": "ProcurePilot",
-        "status": "running",
-        "documentation": "/docs"
-    }
+    from pathlib import Path
+    from fastapi.responses import FileResponse
+    return FileResponse(Path(__file__).resolve().parent / "frontend" / "index.html")
 
 
 @app.get("/health")
